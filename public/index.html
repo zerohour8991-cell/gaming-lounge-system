@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title id="page-title">نظام إدارة الصالة</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      background: var(--primary);
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .stat-card h3 { margin: 0; font-size: 1.2em; }
+    .stat-card p { margin: 5px 0 0 0; font-size: 1.4em; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <!-- زر التبديل بين الثيمات -->
+  <button onclick="toggleTheme()" id="theme-toggle" style="position: absolute; top: 10px; left: 10px; background: #666; color: white; border: none; padding: 8px; border-radius: 5px; z-index: 1001;">🌙</button>
+
+  <!-- الشعار -->
+  <div id="branding-header" style="text-align: center; margin: 20px 0; display: none;">
+    <img id="logo-img" src="" alt="الشعار" style="max-height: 60px; max-width: 200px;">
+    <h2 id="branding-title">اسم الصالة</h2>
+  </div>
+
+  <!-- الشريط الجانبي -->
+  <aside class="sidebar">
+    <div class="logo">
+      <h2 id="sidebar-title">🎮 اسم الصالة</h2>
+    </div>
+    <nav>
+      <ul>
+        <li onclick="showSection('dashboard')"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</li>
+        <li onclick="showSection('devices')"><i class="fas fa-gamepad"></i> الأجهزة</li>
+        <li onclick="showSection('bookings')"><i class="fas fa-clock"></i> الحجوزات النشطة</li>
+        <li onclick="showSection('customers')"><i class="fas fa-users"></i> العملاء</li>
+        <li onclick="showSection('reports')"><i class="fas fa-chart-line"></i> التقارير</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main-content">
+    <!-- لوحة التحكم -->
+    <section id="dashboard" class="section">
+      <h1>لوحة التحكم</h1>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>إجمالي اليوم</h3>
+          <p id="total-revenue">0 ر.س</p>
+        </div>
+        <div class="stat-card">
+          <h3>عدد الحجوزات</h3>
+          <p id="total-bookings">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>العملاء الجدد</h3>
+          <p id="new-customers">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>أعلى جهاز استخدامًا</h3>
+          <p id="top-device">-</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- الأجهزة -->
+    <section id="devices" class="section" style="display:none;">
+      <h1>الأجهزة</h1>
+      <div id="devices-list" class="devices-grid">
+        <p>جاري التحميل...</p>
+      </div>
+    </section>
+
+    <!-- الحجوزات النشطة -->
+    <section id="bookings" class="section" style="display:none;">
+      <h1>الحجوزات النشطة</h1>
+      <div id="active-bookings">
+        <p>لا توجد حجوزات نشطة</p>
+      </div>
+    </section>
+
+    <!-- العملاء -->
+    <section id="customers" class="section" style="display:none;">
+      <h1>العملاء</h1>
+      <p>
+        <input type="text" id="search-phone" placeholder="ابحث برقم الجوال">
+        <button onclick="searchCustomer()">🔍 بحث</button>
+      </p>
+      <div id="customer-result"></div>
+    </section>
+
+    <!-- التقارير -->
+    <section id="reports" class="section" style="display:none;">
+      <h1>التقرير اليومي</h1>
+      <button onclick="loadDailyReport()">🔄 تحميل التقرير</button>
+      <div id="report-output" style="margin-top:15px; white-space:pre-line; background:#f0f0f0; padding:15px; border-radius:8px; display:none;"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

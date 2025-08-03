@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار الشريط الجانبي</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 250px; /* المحتوى - الشريط */
+      min-height: 100vh;
+    }
+
+    .main-content {
+      background: #f0f9ff;
+      padding: 20px;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #1e293b;
+      color: white;
+      padding: 20px;
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      z-index: 1000;
+    }
+
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- المحتوى -->
+    <main class="main-content">
+      <h1>هل ترى هذا النص كاملاً؟</h1>
+      <p style="font-size: 1.2em; color: #000;">
+        هذا النص يجب أن يكون مرئيًا بالكامل، ولا يغطيه أي شيء.<br>
+        إذا كنت تراه، فالتصميم يعمل.<br>
+        إذا كان مقطوعًا من اليمين، فالسبب في CSS أو الترتيب.
+      </p>
+    </main>
+
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+      <h2>🎮 الشريط الجانبي</h2>
+      <p>هذا الشريط على اليمين</p>
+    </aside>
+  </div>
+</body>
+</html>

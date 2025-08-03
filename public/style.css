@@ -1,0 +1,186 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- متغيرات الألوان --- */
+:root {
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --dark: #1e293b;
+  --light: #f8fafc;
+  --gray: #64748b;
+  --bg: #f4f6f9;
+}
+
+body {
+  background: var(--bg);
+  color: #333;
+  direction: rtl;
+  transition: background 0.3s;
+}
+
+/* --- الشريط الجانبي --- */
+.sidebar {
+  width: 250px;
+  background: var(--dark);
+  color: white;
+  padding: 20px;
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar .logo {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.4em;
+  color: #93c5fd;
+}
+
+.sidebar nav ul {
+  list-style: none;
+}
+
+.sidebar nav ul li {
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin: 5px 0;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar nav ul li i {
+  width: 30px;
+  text-align: center;
+  margin-left: 5px;
+}
+
+.sidebar nav ul li:hover {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+/* --- المحتوى الرئيسي --- */
+.main-content {
+  margin-right: 250px;
+  padding: 20px;
+  min-height: 100vh;
+  background: var(--bg);
+  transition: background 0.3s;
+}
+
+.section {
+  display: none;
+}
+
+.section:first-child {
+  display: block;
+}
+
+/* --- الأجهزة --- */
+.devices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.device-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 15px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.device-card:hover {
+  transform: translateY(-3px);
+}
+
+.device-card h3 {
+  margin: 0 0 10px 0;
+  color: var(--primary);
+}
+
+.status {
+  font-size: 0.9em;
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: inline-block;
+  margin: 10px 0;
+}
+
+.available { background: #dcfce7; color: #166534; }
+.occupied { background: #fef3c7; color: #92400e; }
+.maintenance { background: #fecaca; color: #991b1b; }
+
+/* --- أزرار --- */
+.btn {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--primary-light);
+}
+
+.btn-stop {
+  background: var(--danger);
+}
+
+.btn-stop:hover {
+  background: #dc2626;
+}
+
+/* --- تكييف للجوال --- */
+@media (max-width: 768px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .main-content {
+    margin-right: 0;
+    padding: 15px;
+  }
+}
+/* --- تحسينات تفاعلية --- */
+
+/* مؤشر حالة الجهاز */
+.device-card .status-icon {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-left: 5px;
+}
+
+.available .status-icon { background: #10b981; }
+.occupied .status-icon { background: #f59e0b; }
+.maintenance .status-icon { background: #ef4444; }
+
+/* تحسين زر الإيقاف عند الضغط */
+.btn-stop:active {
+  transform: scale(0.95);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}

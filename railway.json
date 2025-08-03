@@ -1,0 +1,14 @@
+{
+  "build": {
+    "builder": "docker"
+  },
+  "deploy": {
+    "resources": [
+      {
+        "name": "mongodb",
+        "type": "database",
+        "engine": "mongodb"
+      }
+    ]
+  }
+}
